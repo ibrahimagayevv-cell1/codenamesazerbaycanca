@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kod Adları</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14100e;--tx:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#14100e}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(circle at 50% 0,#4a2c22,var(--bg) 70%) fixed;color:var(--tx);font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;text-transform:uppercase;padding:12px}
+button,input{font:inherit;text-transform:inherit;color:inherit}
+[hidden]{display:none!important}
+.layout{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 290px;gap:12px;align-items:start}
+.pill{border:2px solid #fff;background:transparent;border-radius:30px;padding:6px 16px;font-size:18px;cursor:pointer}
+.pill.on{background:#0a9bd6;border-color:#0a9bd6}
+.go{background:linear-gradient(#3cc21d,#1f8a0a);border:0;border-radius:30px;padding:10px 34px;font-size:26px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #14600a}
+.go:disabled{filter:grayscale(1);opacity:.5}
+h1{text-align:center;font-size:34px;margin:6px 0 10px}
+.msg{background:#5a1c10;border-radius:12px;padding:12px;text-align:center;font-size:20px;margin-bottom:10px}
+#hint{text-align:center;min-height:24px;font-size:20px;color:#ffd27a}
+.nick{display:flex;justify-content:center;margin-bottom:10px}
+#nick{background:#fff;color:#222;border:0;border-radius:12px;padding:8px 14px;font-size:24px;text-align:center;width:260px}
+.slots{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.team{border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:10px}
+.blue{background:linear-gradient(#1aa7e8,#0a77c4)}.red{background:linear-gradient(#ff7a45,#ee4a2c)}
+.team h3{margin:0;text-align:center;font-size:26px}
+.slot{background:rgba(0,0,0,.22);border-radius:12px;padding:8px;text-align:center;min-height:110px;display:flex;flex-direction:column;gap:6px}
+.slot b{font-size:20px}.slot div div{font-size:22px}
+.slot button{margin-top:auto;border:0;border-radius:20px;background:linear-gradient(#3cc21d,#1f8a0a);padding:6px;font-size:20px;font-weight:700;cursor:pointer}
+.me{color:#ffe36b;font-weight:700}
+.set{background:#2c2c2c;border-radius:16px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.set h2{margin:0;font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.head{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;align-items:center;margin-bottom:10px}
+.sc{border-radius:14px;padding:8px;text-align:center;font-size:20px;font-weight:700}
+.sc b{display:block;font-size:46px;line-height:1}.sc small{display:block;font-size:14px;font-weight:600;opacity:.9}
+.ban{text-align:center;font-size:clamp(20px,3.5vw,30px);font-weight:700}
+.ban i{display:block;font-style:normal;font-size:22px;opacity:.85}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;perspective:900px}
+.card{--c:#ffd9b4;--d:#9b7a58;--o:#fdd0a6;aspect-ratio:1.5;border:0;border-radius:10px;background:var(--o);padding:5px;cursor:default;box-shadow:0 3px 0 rgba(0,0,0,.35);display:flex}
+.card.can{cursor:pointer}
+.card .in{flex:1;display:flex;flex-direction:column;border:2px solid rgba(255,255,255,.55);border-radius:6px;overflow:hidden}
+.card .top{flex:1;background:var(--c)}
+.card .lab{background:var(--d);margin:0 6px 6px;border-radius:4px;padding:2px;text-align:center;font-weight:700;font-size:clamp(11px,2.2vw,24px);color:#fff;overflow:hidden}
+.card[data-t=r]{--c:#fb5a3a;--d:#8a2c18;--o:#ff9560}
+.card[data-t=b]{--c:#00a2d8;--d:#0d4d80;--o:#47d2f6}
+.card[data-t=a]{--c:#4a4a4a;--d:#1d1d1d;--o:#8a8a8a}
+.card.done{opacity:.5}
+.card.flip{animation:flipin .7s cubic-bezier(.3,1.4,.5,1)}
+.card.flip[data-t=a]{animation:flipin .7s cubic-bezier(.3,1.4,.5,1),shake .5s .7s}
+@keyframes flipin{0%{transform:rotateY(-100deg) scale(1.15);filter:brightness(1.6)}55%{transform:rotateY(12deg) scale(1.1)}100%{transform:rotateY(0) scale(1);filter:none}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.card.flip{animation:none}}
+#cbar{display:flex;gap:8px;margin-top:12px;background:#2a2320;padding:8px;border-radius:40px}
+#clue{flex:1;min-width:0;border:0;border-radius:30px;padding:6px 16px;font-size:28px;text-align:center;background:#fff;color:#222}
+#cn{width:56px;height:56px;border-radius:50%;border:0;background:#fff;color:#e33;font-size:28px;font-weight:700;cursor:pointer}
+#cs2{width:64px;border:0;border-radius:18px;background:linear-gradient(#3cc21d,#1f8a0a);font-size:28px;cursor:pointer}
+.bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.chat{background:#241d1a;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;height:min(78vh,640px);position:sticky;top:10px}
+.chat h2{margin:0;text-align:center;font-size:20px;opacity:.8}
+#msgs{flex:1;overflow-y:auto;text-transform:none;font-family:Arial,sans-serif;font-size:14px;display:flex;flex-direction:column;gap:5px}
+#msgs .s{opacity:.7;font-style:italic}#msgs b{color:#ffd27a}
+.cin{display:flex;gap:6px}
+#ci{flex:1;min-width:0;border:0;border-radius:16px;padding:8px 12px;font-size:16px;text-transform:none;background:#fff;color:#222}
+#cs{border:0;border-radius:16px;background:#0a9bd6;padding:0 14px;font-size:20px;cursor:pointer}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.slots{grid-template-columns:1fr}.chat{position:static;height:300px}.board{gap:5px}.card{padding:3px}}
+
+#land{max-width:520px;margin:60px auto;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+#land h1{font-size:56px}#code{background:#fff;color:#222;border:0;border-radius:12px;padding:10px;font-size:24px;text-align:center;width:260px;text-transform:none}
+#share{display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+#lnk{background:#2c2c2c;border-radius:20px;padding:6px 14px;font-size:18px;text-transform:none;font-family:Arial,sans-serif}
+</style></head><body>
+<section id="land" hidden>
+ <h1>Kod Adları</h1>
+ <button class="go" id="mk">Otaq yarat</button>
+ <div>və ya otaq kodu ilə qoşul</div>
+ <input id="code" placeholder="fkoawd21" maxlength="60">
+ <button class="pill" id="jn">Qoşul</button>
+</section>
+<div class="layout" id="room" hidden><div>
+<div id="err" class="msg" hidden></div>
+<section id="lobby">
+ <h1>Kod Adları</h1>
+ <div id="share"><span id="lnk"></span><button class="pill" id="cp">Kopyala</button></div>
+ <div class="nick"><input id="nick" placeholder="Adını yaz" maxlength="14"></div>
+ <div id="hint"></div>
+ <div class="slots">
+  <div class="team blue"><h3>Mavi komanda</h3>
+   <div class="slot"><b>Kapitan</b><div id="l-b-c"></div><button data-j="b-c">Kapitan ol</button></div>
+   <div class="slot"><b>Operativlər</b><div id="l-b-o"></div><button data-j="b-o">Qoşul</button></div></div>
+  <div class="set"><h2>Taymer (saniyə)</h2><div class="chips" id="chips"></div>
+   <button class="go" id="start">Başla</button>
+   <button class="pill" id="leave">Çıx</button></div>
+  <div class="team red"><h3>Qırmızı komanda</h3>
+   <div class="slot"><b>Kapitan</b><div id="l-r-c"></div><button data-j="r-c">Kapitan ol</button></div>
+   <div class="slot"><b>Operativlər</b><div id="l-r-o"></div><button data-j="r-o">Qoşul</button></div></div>
+ </div>
+</section>
+<section id="game" hidden>
+ <div class="head"><div class="sc blue" id="sb"></div><div class="ban" id="ban"></div><div class="sc red" id="sr"></div></div>
+ <div class="board" id="board"></div>
+ <div id="cbar" hidden><input id="clue" placeholder="İPUCU" maxlength="24" autocomplete="off"><button id="cn">-</button><button id="cs2">➤</button></div>
+ <div id="hint2" style="text-align:center;color:#ffd27a;min-height:22px;font-size:20px"></div>
+ <div class="bar"><button class="pill" id="endt" hidden>Növbəni bitir</button><button class="pill" id="back">Lobiyə qayıt</button></div>
+</section></div>
+<aside class="chat"><h2>Söhbət</h2><div id="msgs"></div><div class="cin"><input id="ci" placeholder="Yaz..." maxlength="200" autocomplete="off"><button id="cs">➤</button></div></aside>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const h=(t,c,x,p)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(p)p.append(e);return e};
+const tn=t=>t==='b'?'Mavi':'Qırmızı';
+const RID=(location.pathname.match(/^\/room\/([a-z0-9]+)$/i)||[])[1];
+let ws,V=null,num='-',prevRev=null,prevGid=null,skew=0,pid;
+try{pid=localStorage.getItem('kpid');if(!pid){pid=Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,12);localStorage.setItem('kpid',pid)}}catch(e){pid=Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,12)}
+try{$('#nick').value=localStorage.getItem('kn')||''}catch(e){}
+const send=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))};
+const hint=x=>{$('#hint').textContent=x;$('#hint2').textContent=x};
+if(!RID){
+ $('#land').hidden=false;
+ $('#mk').onclick=async()=>{try{const r=await fetch('/api/create',{method:'POST'});location.href='/room/'+(await r.json()).id}catch(e){}};
+ $('#jn').onclick=()=>{const c=$('#code').value.trim().toLowerCase().replace(/\/+$/,'').split('/').pop();if(c)location.href='/room/'+c};
+}else{
+ $('#room').hidden=false;$('#lnk').textContent=location.href;
+ $('#cp').onclick=()=>{try{navigator.clipboard.writeText(location.href);$('#cp').textContent='Kopyalandı'}catch(e){}};
+ connect();setInterval(tick,1000);
+}
+function connect(){
+ ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws?room='+RID);
+ ws.onopen=()=>send({a:'hello',pid});
+ ws.onmessage=e=>{const m=JSON.parse(e.data);
+  if(m.e==='noroom'){$('#err').hidden=false;$('#err').textContent='Belə otaq tapılmadı. Yeni otaq yarat.';ws.onclose=null;return}
+  if(m.err)return hint(m.err);
+  if(m.v){V=m.v;skew=V.now-Date.now();$('#err').hidden=true;render()}};
+ ws.onclose=()=>{$('#err').hidden=false;$('#err').textContent='Bağlantı kəsildi, yenidən qoşulur...';setTimeout(connect,2000)};
+}
+[0,30,60,90,120,180].forEach(v=>{const b=h('button','pill',v?v:'Yoxdur',$('#chips'));b.dataset.v=v;b.onclick=()=>send({a:'timer',v})});
+$('#nick').oninput=e=>{try{localStorage.setItem('kn',e.target.value)}catch(x){}};
+document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const [t,r]=b.dataset.j.split('-');hint('');send({a:'join',n:$('#nick').value,t,r})});
+$('#leave').onclick=()=>send({a:'leave'});
+$('#start').onclick=()=>send({a:'start'});
+$('#back').onclick=()=>send({a:'back'});
+$('#endt').onclick=()=>send({a:'end'});
+$('#cn').onclick=()=>{num=num==='-'?1:num>=9?'-':num+1;$('#cn').textContent=num};
+const clue=()=>{const w=$('#clue').value.trim();if(!w)return;hint('');send({a:'clue',w,n:num});$('#clue').value=''};
+$('#cs2').onclick=clue;$('#clue').onkeydown=e=>{if(e.key==='Enter')clue()};
+const msg=()=>{const m=$('#ci').value.trim();if(!m)return;if(!me().n)return hint('Yazmaq üçün əvvəlcə komandaya qoşul');send({a:'chat',m});$('#ci').value=''};
+$('#cs').onclick=msg;$('#ci').onkeydown=e=>{if(e.key==='Enter')msg()};
+const me=()=>V&&V.players.find(p=>p.id===V.me)||{};
+function render(){
+ const G=V.g;$('#lobby').hidden=!!G;$('#game').hidden=!G;
+ const el=$('#msgs');el.replaceChildren();
+ V.chat.forEach(c=>{const d=h('div',c.s?'s':'');if(c.s)d.textContent=c.m;else{h('b','',c.n+': ',d);d.append(c.m)}el.append(d)});
+ el.scrollTop=el.scrollHeight;
+ G?game():lobby();
+}
+function lobby(){
+ ['b','r'].forEach(t=>['c','o'].forEach(r=>{const el=$('#l-'+t+'-'+r);el.replaceChildren();
+  V.players.filter(p=>p.t===t&&p.r===r).forEach(p=>h('div',p.id===V.me?'me':'',p.n,el))}));
+ document.querySelectorAll('#chips .pill').forEach(b=>b.classList.toggle('on',+b.dataset.v===V.timer));
+ const c=(t,r)=>V.players.filter(p=>p.t===t&&p.r===r).length;
+ $('#start').disabled=!(me().n&&c('b','c')&&c('r','c')&&c('b','o')&&c('r','o'));
+}
+function game(){
+ const G=V.g,m=me(),over=G.over,cap=m.r==='c';
+ const who=(t,r)=>V.players.filter(p=>p.t===t&&p.r===r).map(p=>p.n).join(', ');
+ [['b','#sb'],['r','#sr']].forEach(([t,id])=>{const e=$(id);e.replaceChildren();h('span','',tn(t),e);h('b','',G.left[t],e);h('small','','Kapitan: '+(who(t,'c')||'—'),e);h('small','','Operativlər: '+(who(t,'o')||'—'),e)});
+ const ban=$('#ban');ban.replaceChildren();
+ h('div','',over?tn(G.winner)+' komandası qalib gəldi!':!G.clue?tn(G.turn)+' kapitanı ipucu verir…':'İpucu: '+G.clue.w+' · '+G.clue.n,ban);
+ if(!over&&G.clue)h('i','',tn(G.turn)+' komandasının operativləri tapır',ban);
+ h('i','',null,ban).id='tm';tick();
+ const can=!over&&G.clue&&m.r==='o'&&m.t===G.turn,fresh=prevGid===G.gid&&prevRev;
+ const B=$('#board');B.replaceChildren();
+ G.words.forEach((w,i)=>{
+  const c=h('button','card'+(can&&!G.rev[i]?' can':''));
+  const t=G.rev[i]?G.rt[i]:G.types&&G.types[i];
+  if(t&&t!=='n')c.dataset.t=t;
+  if(G.rev[i]&&!over)c.classList.add('done');
+  if(fresh&&G.rev[i]&&!prevRev[i])c.classList.add('flip');
+  c.innerHTML='<div class="in"><div class="top"></div><div class="lab"></div></div>';
+  c.lastChild.lastChild.textContent=w;c.onclick=()=>{if(can&&!G.rev[i])send({a:'pick',i})};B.append(c);
+ });
+ prevRev=G.rev;prevGid=G.gid;
+ $('#cbar').hidden=!(!over&&cap&&m.t===G.turn&&!G.clue);
+ $('#endt').hidden=!can;
+}
+function tick(){
+ const el=$('#tm');if(!el||!V||!V.g||V.g.over||!V.g.turnEnd)return;
+ el.textContent='⏱ '+Math.max(0,Math.ceil((V.g.turnEnd-Date.now()-skew)/1000))+' san';
+}
+</script></body></html>
