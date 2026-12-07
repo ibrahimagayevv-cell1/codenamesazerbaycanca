@@ -70,6 +70,41 @@ h1{text-align:center;font-size:34px;margin:6px 0 10px}
 #land h1{font-size:56px}#code{background:#fff;color:#222;border:0;border-radius:12px;padding:10px;font-size:24px;text-align:center;width:260px;text-transform:none}
 #share{display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:10px;flex-wrap:wrap}
 #lnk{background:#2c2c2c;border-radius:20px;padding:6px 14px;font-size:18px;text-transform:none;font-family:Arial,sans-serif}
+
+.card{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(0,0,0,.08)),var(--o)}
+.card .top{background:linear-gradient(rgba(255,255,255,.22),rgba(0,0,0,.08)),var(--c);border-bottom:2px solid rgba(0,0,0,.14)}
+.card .lab{background:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 2px,rgba(0,0,0,.06) 2px 4px),var(--d);box-shadow:inset 0 2px 4px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.35);text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.card.can{cursor:pointer}
+.card.sld{outline:3px solid #fff;outline-offset:-1px}
+.sel{position:absolute;left:8px;top:6px;display:flex;flex-direction:column;gap:2px;z-index:2;max-width:70%}
+.sel .nm{background:#8a1010;color:#fff;border:1px solid #fff;border-radius:8px;padding:0 7px;font-size:14px;font-weight:700;text-transform:none;font-family:Arial,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ok{position:absolute;right:6px;top:4px;width:40px;height:40px;border-radius:50%;border:3px solid #cfe9a0;background:radial-gradient(#6fe03a,#2a9a10);font-size:20px;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center;padding:0}
+#cbar{position:relative}
+#np{position:absolute;right:0;bottom:calc(100% + 8px);display:flex;gap:6px;background:#3a3a3a;border:2px solid #666;border-radius:30px;padding:6px 10px;z-index:5}
+#np button{width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#f44;font-size:24px;font-weight:700;cursor:pointer}
+#clue:disabled{opacity:.7}
+.chat h2{font-size:20px}
+#log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+#msgs{flex:1.1}
+.le{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;font-family:Arial,sans-serif;text-transform:none}
+.le small{opacity:.75}
+.le .cl{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px}
+.le .cl.tb{background:#0a77c4}.le .cl.tr{background:#ee4a2c}
+.le .cw{background:#fff;color:#222;border-radius:8px;padding:1px 10px;font-weight:700;text-transform:uppercase}
+.le .cnum{background:#fff;color:#e33;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.le .cd{border-radius:8px;padding:1px 10px;font-weight:700;text-transform:uppercase;color:#fff}
+.k-b{background:#0d6fa8}.k-r{background:#d13a1e}.k-a{background:#222}.k-n{background:#9b7a58}
+@media(min-width:861px){
+.layout{max-width:1560px;grid-template-columns:1fr 360px}
+.card .lab{font-size:clamp(20px,2.1vw,36px);padding:5px 2px}
+.sc{font-size:26px}.sc b{font-size:58px}.sc small{font-size:17px}
+.ban{font-size:38px}.ban i{font-size:26px}
+h1{font-size:46px}.pill{font-size:22px;padding:8px 20px}
+.team h3{font-size:32px}.slot b{font-size:24px}.slot div div{font-size:26px}.slot button{font-size:24px}
+#clue{font-size:36px}#cn{width:64px;height:64px;font-size:34px}#cs2{width:72px;font-size:32px}
+#msgs,.le{font-size:16px}.chat{height:min(88vh,860px)}
+#hint,#hint2{font-size:24px}
+}
 </style></head><body>
 <section id="land" hidden>
  <h1>Kod Adları</h1>
@@ -100,18 +135,18 @@ h1{text-align:center;font-size:34px;margin:6px 0 10px}
 <section id="game" hidden>
  <div class="head"><div class="sc blue" id="sb"></div><div class="ban" id="ban"></div><div class="sc red" id="sr"></div></div>
  <div class="board" id="board"></div>
- <div id="cbar" hidden><input id="clue" placeholder="İPUCU" maxlength="24" autocomplete="off"><button id="cn">-</button><button id="cs2">➤</button></div>
+ <div id="cbar" hidden><div id="np" hidden></div><input id="clue" placeholder="İPUCU" maxlength="24" autocomplete="off" disabled><button id="cn">?</button><button id="cs2">➤</button></div>
  <div id="hint2" style="text-align:center;color:#ffd27a;min-height:22px;font-size:20px"></div>
  <div class="bar"><button class="pill" id="endt" hidden>Növbəni bitir</button><button class="pill" id="back">Lobiyə qayıt</button></div>
 </section></div>
-<aside class="chat"><h2>Söhbət</h2><div id="msgs"></div><div class="cin"><input id="ci" placeholder="Yaz..." maxlength="200" autocomplete="off"><button id="cs">➤</button></div></aside>
+<aside class="chat"><h2>Oyun jurnalı</h2><div id="log"></div><h2>Söhbət</h2><div id="msgs"></div><div class="cin"><input id="ci" placeholder="Yaz..." maxlength="200" autocomplete="off"><button id="cs">➤</button></div></aside>
 </div>
 <script>
 const $=s=>document.querySelector(s);
 const h=(t,c,x,p)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(p)p.append(e);return e};
 const tn=t=>t==='b'?'Mavi':'Qırmızı';
 const RID=(location.pathname.match(/^\/room\/([a-z0-9]+)$/i)||[])[1];
-let ws,V=null,num='-',prevRev=null,prevGid=null,skew=0,pid;
+let ws,V=null,num=null,barOpen=false,prevRev=null,prevGid=null,skew=0,pid;
 try{pid=localStorage.getItem('kpid');if(!pid){pid=Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,12);localStorage.setItem('kpid',pid)}}catch(e){pid=Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,12)}
 try{$('#nick').value=localStorage.getItem('kn')||''}catch(e){}
 const send=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))};
@@ -141,8 +176,9 @@ $('#leave').onclick=()=>send({a:'leave'});
 $('#start').onclick=()=>send({a:'start'});
 $('#back').onclick=()=>send({a:'back'});
 $('#endt').onclick=()=>send({a:'end'});
-$('#cn').onclick=()=>{num=num==='-'?1:num>=9?'-':num+1;$('#cn').textContent=num};
-const clue=()=>{const w=$('#clue').value.trim();if(!w)return;hint('');send({a:'clue',w,n:num});$('#clue').value=''};
+const NP=$('#np');[0,1,2,3,4,5,6,7,8,9,'-'].forEach(v=>{const b=h('button','',v==='-'?'∞':v,NP);b.onclick=()=>{num=v;$('#cn').textContent=v==='-'?'∞':v;NP.hidden=true;const k=$('#clue');k.disabled=false;k.placeholder='İPUCU';k.focus()}});
+$('#cn').onclick=()=>{NP.hidden=!NP.hidden};
+const clue=()=>{const w=$('#clue').value.trim();if(num===null)return hint('Əvvəlcə rəqəmi seç');if(!w)return;hint('');send({a:'clue',w,n:num});$('#clue').value=''};
 $('#cs2').onclick=clue;$('#clue').onkeydown=e=>{if(e.key==='Enter')clue()};
 const msg=()=>{const m=$('#ci').value.trim();if(!m)return;if(!me().n)return hint('Yazmaq üçün əvvəlcə komandaya qoşul');send({a:'chat',m});$('#ci').value=''};
 $('#cs').onclick=msg;$('#ci').onkeydown=e=>{if(e.key==='Enter')msg()};
@@ -152,7 +188,7 @@ function render(){
  const el=$('#msgs');el.replaceChildren();
  V.chat.forEach(c=>{const d=h('div',c.s?'s':'');if(c.s)d.textContent=c.m;else{h('b','',c.n+': ',d);d.append(c.m)}el.append(d)});
  el.scrollTop=el.scrollHeight;
- G?game():lobby();
+ G?(game(),logr(G)):(lobby(),$('#log').replaceChildren());
 }
 function lobby(){
  ['b','r'].forEach(t=>['c','o'].forEach(r=>{const el=$('#l-'+t+'-'+r);el.replaceChildren();
@@ -166,23 +202,39 @@ function game(){
  const who=(t,r)=>V.players.filter(p=>p.t===t&&p.r===r).map(p=>p.n).join(', ');
  [['b','#sb'],['r','#sr']].forEach(([t,id])=>{const e=$(id);e.replaceChildren();h('span','',tn(t),e);h('b','',G.left[t],e);h('small','','Kapitan: '+(who(t,'c')||'—'),e);h('small','','Operativlər: '+(who(t,'o')||'—'),e)});
  const ban=$('#ban');ban.replaceChildren();
- h('div','',over?tn(G.winner)+' komandası qalib gəldi!':!G.clue?tn(G.turn)+' kapitanı ipucu verir…':'İpucu: '+G.clue.w+' · '+G.clue.n,ban);
+ h('div','',over?tn(G.winner)+' komandası qalib gəldi!':!G.clue?tn(G.turn)+' kapitanı ipucu verir…':'İpucu: '+G.clue.w+' · '+(G.clue.n==='-'?'∞':G.clue.n),ban);
  if(!over&&G.clue)h('i','',tn(G.turn)+' komandasının operativləri tapır',ban);
  h('i','',null,ban).id='tm';tick();
  const can=!over&&G.clue&&m.r==='o'&&m.t===G.turn,fresh=prevGid===G.gid&&prevRev;
  const B=$('#board');B.replaceChildren();
  G.words.forEach((w,i)=>{
-  const c=h('button','card'+(can&&!G.rev[i]?' can':''));
+  const c=h('div','card'+(can&&!G.rev[i]?' can':'')+((G.sel&&G.sel[i])?' sld':''));
   const t=G.rev[i]?G.rt[i]:G.types&&G.types[i];
   if(t&&t!=='n')c.dataset.t=t;
   if(G.rev[i]&&!over)c.classList.add('done');
   if(fresh&&G.rev[i]&&!prevRev[i])c.classList.add('flip');
   c.innerHTML='<div class="in"><div class="top"></div><div class="lab"></div></div>';
-  c.lastChild.lastChild.textContent=w;c.onclick=()=>{if(can&&!G.rev[i])send({a:'pick',i})};B.append(c);
+  c.querySelector('.lab').textContent=w;
+  const sl=(G.sel&&G.sel[i])||[];
+  if(sl.length){const s=h('div','sel',null,c);sl.forEach(n=>h('span','nm',n,s))}
+  if(can&&!G.rev[i]){c.onclick=()=>send({a:'sel',i});if(sl.length){const ok=h('button','ok','👆',c);ok.title='Təsdiqlə';ok.onclick=e=>{e.stopPropagation();send({a:'pick',i})}}}
+  B.append(c);
  });
  prevRev=G.rev;prevGid=G.gid;
- $('#cbar').hidden=!(!over&&cap&&m.t===G.turn&&!G.clue);
+ const sb=!over&&cap&&m.t===G.turn&&!G.clue;$('#cbar').hidden=!sb;
+ if(sb&&!barOpen){barOpen=true;num=null;$('#cn').textContent='?';const k=$('#clue');k.value='';k.disabled=true;k.placeholder='ƏVVƏL RƏQƏMİ SEÇ';$('#np').hidden=false}
+ if(!sb){barOpen=false;$('#np').hidden=true}
  $('#endt').hidden=!can;
+}
+function logr(G){
+ const el=$('#log');el.replaceChildren();
+ (G.log||[]).forEach(e=>{const d=h('div','le');
+  if(e.k==='clue'){h('span','cl t'+e.t,e.by,d);h('span','cw',e.w,d);h('span','cnum',e.n==='-'?'∞':e.n,d)}
+  else if(e.k==='card'){h('span','cd k-'+e.t,e.w,d);h('small','',e.by,d)}
+  else if(e.k==='end')h('small','',e.by+' növbəni bitirdi',d);
+  else if(e.k==='start')h('small','',tn(e.t)+' komandası başlayır',d);
+  el.append(d)});
+ el.scrollTop=el.scrollHeight;
 }
 function tick(){
  const el=$('#tm');if(!el||!V||!V.g||V.g.over||!V.g.turnEnd)return;
